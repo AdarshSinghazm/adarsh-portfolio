@@ -1,0 +1,213 @@
+.contact-columns {
+  display: flex;
+  gap: 56px;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.contact-left {
+  flex: 1.1;
+}
+
+.contact-right {
+  flex: 0.9;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Typography matching design screenshot */
+.contact-title {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 0 0 12px 0;
+  text-transform: lowercase;
+  letter-spacing: -1.5px;
+  line-height: 1;
+}
+
+.contact-subtitle {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0 0 36px 0;
+  max-width: 420px;
+}
+
+/* Link Grid */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 440px;
+}
+
+.contact-link-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: var(--transition-ease);
+}
+
+.contact-link-item:hover {
+  color: var(--text-color);
+}
+
+/* Icon Circles */
+.contact-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  transition: transform 200ms ease;
+  flex-shrink: 0;
+}
+
+.contact-link-item:hover .contact-icon-circle {
+  transform: scale(1.08);
+}
+
+/* Brand Colors */
+.email-circle {
+  background-color: #E04030; /* standard email red */
+}
+
+.linkedin-circle {
+  background-color: #0077B5; /* LinkedIn brand blue */
+}
+
+.github-circle {
+  background-color: #24292e;
+}
+
+.instagram-circle {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); /* Instagram brand gradient */
+}
+
+.contact-link-text {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* Mirrored Split Face Image Frame (Not 100% width, matches section width constraints) */
+.contact-split-face {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: transparent;
+  mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+}
+
+.contact-image-half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.contact-paint-half {
+  left: 0;
+  clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+}
+
+.contact-photo-half {
+  left: 0;
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+}
+
+.contact-split-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Custom matchcut translations from the Hero section */
+.contact-paint-half img {
+  transform: translate(1.63%, 0.48%) scale(1.15);
+  transform-origin: center;
+}
+
+.contact-photo-half img {
+  transform: translate(5.78%, -3.67%) scale(1.15);
+  transform-origin: center;
+}
+
+/* Footer layout */
+.contact-footer {
+  margin-top: 90px;
+  border-top: 1px solid var(--border-color);
+  padding: 32px 0 10px;
+  text-align: center;
+}
+
+.copyright {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Responsive Viewports */
+@media (max-width: 1024px) {
+  .contact-title {
+    font-size: 3.5rem;
+  }
+
+  .contact-split-face {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-columns {
+    flex-direction: column-reverse;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .contact-left {
+    width: 100%;
+  }
+
+  .contact-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  .contact-link-item {
+    justify-content: flex-start;
+  }
+
+  .contact-right {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .contact-split-face {
+    width: 260px;
+    height: 260px;
+  }
+  
+  .contact-footer {
+    margin-top: 60px;
+  }
+}

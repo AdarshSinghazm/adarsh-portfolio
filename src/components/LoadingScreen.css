@@ -1,0 +1,38 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: all;
+  overflow: hidden;
+}
+
+/* Panels start fully covering the screen — no inward slide */
+.loading-panel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background-color: var(--bg-color, #FAFAFA);
+  will-change: transform;
+  /* No border — prevents the visible line crossing the screen */
+  transition: transform 700ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.loading-panel-left {
+  left: 0;
+  transform: translateX(0); /* already covering left half */
+}
+
+.loading-panel-right {
+  right: 0;
+  transform: translateX(0); /* already covering right half */
+}
+
+/* Leaving: curtains slide out to reveal the site */
+.leaving .loading-panel-left {
+  transform: translateX(-100%);
+}
+
+.leaving .loading-panel-right {
+  transform: translateX(100%);
+}

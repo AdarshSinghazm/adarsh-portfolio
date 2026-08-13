@@ -1,0 +1,405 @@
+.hero-container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--bg-color);
+  width: 100%;
+}
+
+/* Entry animations */
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero center image reveal — bakes centering into the keyframe */
+@keyframes heroImageReveal {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 32px));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+
+
+/* Split Columns Layout */
+.hero-split-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Individual side panes */
+.hero-pane {
+  flex: 0 0 50%;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  z-index: 5;
+  transition: opacity 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+  padding-top: 60px;
+}
+
+.left-pane {
+  justify-content: flex-start;
+  padding-left: 80px;
+  padding-right: 280px;
+  animation: slideInFromLeft 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 100ms;
+}
+
+.right-pane {
+  justify-content: flex-end;
+  padding-right: 80px;
+  padding-left: 280px;
+  text-align: right;
+  animation: slideInFromRight 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 200ms;
+}
+
+.pane-content {
+  max-width: 320px;
+  width: 100%;
+}
+
+.pane-name {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.pane-title {
+  font-family: var(--font-heading);
+  font-size: 3.8rem;
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+}
+
+.pane-desc {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.pane-actions {
+  display: flex;
+}
+
+.left-pane .pane-actions {
+  justify-content: flex-start;
+}
+
+.right-pane .pane-actions {
+  justify-content: flex-end;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: var(--transition-ease);
+}
+
+.btn-filled {
+  background-color: var(--accent-color);
+  color: #111111;
+  border: 1px solid var(--accent-color);
+}
+
+.btn-filled:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-outlined {
+  background-color: transparent;
+  color: var(--text-color);
+  border: 1px solid var(--text-color);
+}
+
+.btn-outlined:hover {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+}
+
+/* Split Image Center Column */
+.hero-center-split {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 520px;
+  height: 520px;
+  aspect-ratio: 1 / 1;
+  z-index: 6;
+  pointer-events: auto;
+  transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: heroImageReveal 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 150ms;
+}
+
+.split-image-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: transparent; /* removed box background */
+  border: none;                  /* removed box border */
+  border-radius: 0;
+  padding: 0;                    /* removed padding */
+  overflow: hidden;
+  /* Soft blend at the bottom of the split face */
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+.split-image-wrapper {
+  position: absolute;
+  top: 0;                        /* filled complete frame */
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  transition: clip-path 1600ms cubic-bezier(0.16, 1, 0.3, 1); /* cinematic slow transition */
+  will-change: clip-path;
+}
+
+.split-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: none !important;
+}
+
+/* Stacked light / dark crossfade images */
+.hero-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: none !important;
+  transition: opacity 600ms ease;
+}
+
+.hero-img-light {
+  z-index: 1;
+}
+
+.hero-img-dark {
+  z-index: 2;
+}
+
+.img-visible {
+  opacity: 1;
+}
+
+.img-hidden {
+  opacity: 0;
+}
+
+/* Mathematically align and center the face/phone at the 50% split line */
+.designer-side-img img {
+  transform: translate(1.63%, 0.48%) scale(1.15);
+  transform-origin: center;
+}
+
+.coder-side-img img {
+  transform: translate(5.78%, -3.67%) scale(1.15);
+  transform-origin: center;
+}
+
+/* Default state: split 50/50 down the center */
+.designer-side-img {
+  clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+  z-index: 4;
+}
+
+.coder-side-img {
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+  z-index: 3;
+}
+
+/* Interaction: Hover Left Side (Designer) */
+.hero-split-layout.hover-left .designer-side-img {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.hero-split-layout.hover-left .coder-side-img {
+  clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+}
+
+.hero-split-layout.hover-left .right-pane {
+  opacity: 0.15;
+}
+
+/* Interaction: Hover Right Side (Coder) */
+.hero-split-layout.hover-right .designer-side-img {
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+}
+
+.hero-split-layout.hover-right .coder-side-img {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.hero-split-layout.hover-right .left-pane {
+  opacity: 0.15;
+}
+
+/* Responsiveness Scale rules */
+@media (max-width: 1150px) {
+  .left-pane {
+    padding-left: 40px;
+    padding-right: 230px;
+  }
+  .right-pane {
+    padding-right: 40px;
+    padding-left: 230px;
+  }
+  .pane-title {
+    font-size: 3rem;
+  }
+  .hero-center-split {
+    width: 420px;
+    height: 420px;
+  }
+}
+
+@media (max-width: 900px) {
+  .left-pane {
+    padding-left: 24px;
+    padding-right: 170px;
+  }
+  .right-pane {
+    padding-right: 24px;
+    padding-left: 170px;
+  }
+  .pane-title {
+    font-size: 2.5rem;
+  }
+  .hero-center-split {
+    width: 320px;
+    height: 320px;
+  }
+  .pane-desc {
+    font-size: 0.85rem;
+  }
+}
+
+/* Mobile Stack layout */
+@media (max-width: 768px) {
+  .hero-container {
+    min-height: auto;
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+
+
+
+  .hero-split-layout {
+    flex-direction: column;
+    min-height: auto;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .hero-pane {
+    flex: 1;
+    width: 100%;
+    text-align: center !important;
+    justify-content: center !important;
+    padding: 0 16px !important;
+    opacity: 1 !important; /* disable fading on touch screens */
+  }
+
+  .left-pane {
+    order: 2;
+  }
+
+  .right-pane {
+    order: 3;
+  }
+
+  .pane-content {
+    max-width: 480px;
+  }
+
+  .pane-actions {
+    justify-content: center !important;
+  }
+
+  .pane-title {
+    font-size: 2.8rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .pane-desc {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-center-split {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 10px auto 20px;
+    width: 300px;
+    height: 300px;
+    aspect-ratio: 1 / 1;
+    order: 1; /* display split face image at top on mobile */
+  }
+}
