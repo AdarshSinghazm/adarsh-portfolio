@@ -54,8 +54,69 @@
     transform: translate(-50%, -50%);
   }
 }
+/* Hero Live Status Pill */
+.hero-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  margin-bottom: 16px;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
 
+.hero-status-pill:hover {
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
 
+.status-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #22C55E;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.status-pulse-dot::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 50%;
+  background-color: #22C55E;
+  opacity: 0.7;
+  animation: statusPulse 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes statusPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.status-pill-text {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.4px;
+}
 
 /* Split Columns Layout */
 .hero-split-layout {
@@ -72,8 +133,10 @@
   display: flex;
   align-items: center;
   z-index: 5;
-  transition: opacity 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 1200ms cubic-bezier(0.16, 1, 0.3, 1),
+              filter  1200ms cubic-bezier(0.16, 1, 0.3, 1);
   padding-top: 60px;
+  filter: blur(0px);
 }
 
 .left-pane {
@@ -194,15 +257,16 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background-color: transparent; /* removed box background */
-  border: none;                  /* removed box border */
+  background-color: transparent;
+  border: none;
   border-radius: 0;
-  padding: 0;                    /* removed padding */
+  padding: 0;
   overflow: hidden;
-  /* Soft blend at the bottom of the split face */
+  /* Soft blend at the bottom */
   mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
 }
+
 
 .split-image-wrapper {
   position: absolute;
@@ -223,33 +287,7 @@
   box-shadow: none !important;
 }
 
-/* Stacked light / dark crossfade images */
-.hero-img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  box-shadow: none !important;
-  transition: opacity 600ms ease;
-}
 
-.hero-img-light {
-  z-index: 1;
-}
-
-.hero-img-dark {
-  z-index: 2;
-}
-
-.img-visible {
-  opacity: 1;
-}
-
-.img-hidden {
-  opacity: 0;
-}
 
 /* Mathematically align and center the face/phone at the 50% split line */
 .designer-side-img img {
@@ -273,30 +311,35 @@
   z-index: 3;
 }
 
-/* Interaction: Hover Left Side (Designer) */
-.hero-split-layout.hover-left .designer-side-img {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-}
+/* Desktop Hover Interaction (Disabled on touch/mobile) */
+@media (hover: hover) and (min-width: 769px) {
+  /* Hover Left Side (Developer) */
+  .hero-split-layout.hover-left .designer-side-img {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
 
-.hero-split-layout.hover-left .coder-side-img {
-  clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
-}
+  .hero-split-layout.hover-left .coder-side-img {
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+  }
 
-.hero-split-layout.hover-left .right-pane {
-  opacity: 0.15;
-}
+  .hero-split-layout.hover-left .right-pane {
+    opacity: 0.15;
+    filter: blur(2px);
+  }
 
-/* Interaction: Hover Right Side (Coder) */
-.hero-split-layout.hover-right .designer-side-img {
-  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
-}
+  /* Hover Right Side (Coder) */
+  .hero-split-layout.hover-right .designer-side-img {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
 
-.hero-split-layout.hover-right .coder-side-img {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-}
+  .hero-split-layout.hover-right .coder-side-img {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
 
-.hero-split-layout.hover-right .left-pane {
-  opacity: 0.15;
+  .hero-split-layout.hover-right .left-pane {
+    opacity: 0.15;
+    filter: blur(2px);
+  }
 }
 
 /* Responsiveness Scale rules */
@@ -339,7 +382,7 @@
   }
 }
 
-/* Mobile Stack layout */
+/* Mobile Stack layout (Phone) */
 @media (max-width: 768px) {
   .hero-container {
     min-height: auto;
@@ -347,7 +390,9 @@
     padding-bottom: 60px;
   }
 
-
+  .hero-status-pill {
+    margin: 0 auto 14px auto;
+  }
 
   .hero-split-layout {
     flex-direction: column;
@@ -356,13 +401,18 @@
     gap: 30px;
   }
 
-  .hero-pane {
+  /* No blur or fading on phone */
+  .hero-pane,
+  .left-pane,
+  .right-pane {
     flex: 1;
     width: 100%;
     text-align: center !important;
     justify-content: center !important;
     padding: 0 16px !important;
-    opacity: 1 !important; /* disable fading on touch screens */
+    opacity: 1 !important;
+    filter: none !important;
+    animation: none !important;
   }
 
   .left-pane {
@@ -401,5 +451,17 @@
     height: 300px;
     aspect-ratio: 1 / 1;
     order: 1; /* display split face image at top on mobile */
+    animation: none !important;
+  }
+
+  /* Clean half-and-half static split on phone */
+  .designer-side-img {
+    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%) !important;
+    z-index: 4;
+  }
+
+  .coder-side-img {
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%) !important;
+    z-index: 3;
   }
 }

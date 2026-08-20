@@ -16,18 +16,8 @@
   --navbar-height: 70px;
 }
 
-/* Dark Mode Variables Override */
-body.dark-theme {
-  --bg-color: #000000;
-  --text-color: #F5F5F5;
-  --text-secondary: #AAAAAA;
-  --accent-color: #D4AF37;
-  --accent-hover: #E6C543;
-  --border-color: #252525;
-  --border-dark: #F5F5F5;
-  --card-bg: #111111;
-  color-scheme: dark;
-}
+
+
 
 /* Custom Scrollbar Styles */
 ::-webkit-scrollbar {

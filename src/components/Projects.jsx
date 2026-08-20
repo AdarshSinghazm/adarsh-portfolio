@@ -31,8 +31,14 @@ export default function Projects() {
         {projectsData.map((project, index) => (
           <article key={index} className="project-item">
             
-            {/* Left Column: Tilted Overlapping Screenshot Stack */}
-            <div className="project-layers-container" aria-hidden="true">
+            {/* Left Column: Tilted Overlapping Screenshot Stack (Clickable to Live Link) */}
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-layers-container"
+              title={`Visit ${project.title} live demo`}
+            >
               {/* Background Screenshot (Pomodoro Timer) */}
               <div className="project-layer-bg">
                 <img 
@@ -50,7 +56,7 @@ export default function Projects() {
                   className="project-layer-img" 
                 />
               </div>
-            </div>
+            </a>
 
             {/* Middle: Minimalist Gold Divider Line */}
             <div className="project-divider" aria-hidden="true"></div>

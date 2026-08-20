@@ -15,9 +15,6 @@ export default function Footer() {
         <a href="#hero" className="footer-logo" onClick={scrollToTop}>
           Adarsh Singh
         </a>
-        <p className="footer-copy">
-          © {year} Adarsh Singh. Built with React &amp; Vite.
-        </p>
         <div className="footer-links">
           <a href="https://github.com/trycatchadarsh" target="_blank" rel="noopener noreferrer" className="footer-link">GitHub</a>
           <span className="footer-dot">·</span>

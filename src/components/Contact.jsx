@@ -1,9 +1,23 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Contact.css';
 import hero1 from '../assets/hero1.png';
 import hero2 from '../assets/hero2.png';
 
 export default function Contact() {
+  const [toastMessage, setToastMessage] = useState('');
+
+  const handleEmailClick = (e) => {
+    const email = 'adarshsinghazm@gmail.com';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(email).then(() => {
+        setToastMessage('✓ Copied adarshsinghazm@gmail.com to clipboard!');
+        setTimeout(() => setToastMessage(''), 3500);
+      }).catch(() => {
+        // clipboard write fallback
+      });
+    }
+  };
+
   return (
     <section id="contact" className="section fade-in-section">
       <div className="contact-columns">
@@ -15,13 +29,12 @@ export default function Contact() {
           </p>
           
           <div className="contact-grid">
-            {/* Email Link */}
+            {/* Email Link with Copy to Clipboard & Mailto fallback */}
             <a 
               href="mailto:adarshsinghazm@gmail.com" 
-              className="contact-link-item" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              title="Send an Email"
+              className="contact-link-item contact-email-item" 
+              onClick={handleEmailClick}
+              title="Click to copy email or open mail app"
             >
               <div className="contact-icon-circle email-circle">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -37,7 +50,7 @@ export default function Contact() {
               href="https://linkedin.com/in/adarshsinghazm" 
               className="contact-link-item" 
               target="_blank" 
-              rel="noopener noreferrer"
+              rel="noopener noreferrer" 
               title="Visit LinkedIn Profile"
             >
               <div className="contact-icon-circle linkedin-circle">
@@ -53,7 +66,7 @@ export default function Contact() {
               href="https://github.com/AdarshSinghazm" 
               className="contact-link-item" 
               target="_blank" 
-              rel="noopener noreferrer"
+              rel="noopener noreferrer" 
               title="Visit GitHub Profile"
             >
               <div className="contact-icon-circle github-circle">
@@ -69,7 +82,7 @@ export default function Contact() {
               href="https://www.instagram.com/trycatchadarsh/" 
               className="contact-link-item" 
               target="_blank" 
-              rel="noopener noreferrer"
+              rel="noopener noreferrer" 
               title="Visit Instagram Profile"
             >
               <div className="contact-icon-circle instagram-circle">
@@ -97,10 +110,12 @@ export default function Contact() {
         </div>
       </div>
 
-      {/* Footer copyright */}
-      <footer className="contact-footer">
-        <p className="copyright">&copy; {new Date().getFullYear()} Adarsh Singh. All rights reserved.</p>
-      </footer>
+      {/* Floating Clipboard Toast */}
+      {toastMessage && (
+        <div className="contact-toast" role="alert">
+          <span>{toastMessage}</span>
+        </div>
+      )}
     </section>
   );
 }
