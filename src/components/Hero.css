@@ -118,6 +118,55 @@
   letter-spacing: 0.4px;
 }
 
+/* Floating Cylinder Social Links Capsule (Centered right below hero image) */
+.hero-social-capsule {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 22px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  white-space: nowrap;
+  pointer-events: auto;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.hero-social-capsule:hover {
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.08);
+}
+
+.hero-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  padding: 5px;
+  border-radius: 50%;
+  transition: color 200ms ease, transform 200ms ease;
+  text-decoration: none;
+}
+
+.hero-social-link:hover {
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+.hero-social-divider {
+  width: 1px;
+  height: 16px;
+  background-color: var(--border-color);
+}
+
 /* Split Columns Layout */
 .hero-split-layout {
   display: flex;
@@ -463,5 +512,13 @@
   .coder-side-img {
     clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%) !important;
     z-index: 3;
+  }
+
+  .hero-social-capsule {
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
   }
 }
