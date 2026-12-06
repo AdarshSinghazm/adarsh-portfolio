@@ -111,6 +111,23 @@
   display: block;
 }
 
+/* Landscape back screenshot: size the frame to the image so nothing is cropped */
+.project-layers-container.wide-bg .project-layer-bg {
+  width: 230px;
+  height: auto;
+  aspect-ratio: 1486 / 722;
+}
+
+.project-layers-container.wide-bg .project-layer-bg .project-layer-img {
+  height: 100%;
+  object-fit: contain;
+}
+
+.project-layers-container.wide-bg .project-layer-fg {
+  height: auto;
+  aspect-ratio: 1481 / 726;
+}
+
 /* Hover Animation: Diagonal Corner Slide Open */
 .project-item:hover .project-layer-bg,
 .project-layers-container:hover .project-layer-bg {
@@ -271,6 +288,15 @@
     left: 20px;
     right: auto;
     transform: translate(0, 0);
+  }
+
+  .project-layers-container.wide-bg .project-layer-bg {
+    width: 230px;
+    height: auto;
+  }
+
+  .project-layers-container.wide-bg .project-layer-fg {
+    height: auto;
   }
 
   .project-item:hover .project-layer-bg,

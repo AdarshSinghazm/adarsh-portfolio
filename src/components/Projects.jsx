@@ -26,7 +26,8 @@ const projectsData = [
     githubUrl: "https://github.com/AdarshSinghazm/bloodlink.git",
     liveUrl: "https://bloodlink-eta-blue.vercel.app/hospital",
     image: bloodLink1,
-    image2: bloodLink2
+    image2: bloodLink2,
+    wideBg: true
   }
 ];
 
@@ -49,7 +50,7 @@ export default function Projects() {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="project-layers-container"
+              className={`project-layers-container${project.wideBg ? ' wide-bg' : ''}`}
               title={`Visit ${project.title} live demo`}
             >
               {/* Background Screenshot */}
