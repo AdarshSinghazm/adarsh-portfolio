@@ -159,11 +159,11 @@
 }
 
 [data-theme="dark"] .contact-paint-half img.contact-img-dark {
-  transform: translate(1.63%, 0.48%) scale(1.15) translate(0.22%, -3.78%) scale(1.081);
+  transform: translate(0.22%, -3.78%) scale(1.081);
 }
 
 [data-theme="dark"] .contact-photo-half img.contact-img-dark {
-  transform: translate(5.78%, -3.67%) scale(1.15) translate(0.26%, -2.9%) scale(1.117);
+  transform: translate(0.26%, -2.9%) scale(1.117);
 }
 
 /* Footer layout */
