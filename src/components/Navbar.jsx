@@ -5,6 +5,9 @@ import './Navbar.css';
 export default function Navbar({ activeSection }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(
+    () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+  );
   const location = useLocation();
   const navigate = useNavigate();
   const isHome = location.pathname === '/';
@@ -14,6 +17,17 @@ export default function Navbar({ activeSection }) {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    if (next === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    try { localStorage.setItem('theme', next); } catch (e) { /* ignore */ }
+  };
 
   const scrollToSection = (e, id) => {
     e.preventDefault();
@@ -55,6 +69,17 @@ export default function Navbar({ activeSection }) {
             >
               Blog
             </Link>
+          </li>
+          <li className="navbar-item">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            >
+              {theme === 'dark' ? '☀' : '☾'}
+            </button>
           </li>
         </ul>
 
