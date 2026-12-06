@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import './Contact.css';
 import hero1 from '../assets/hero1.png';
 import hero2 from '../assets/hero2.png';
+import hero1Dark from '../assets/hero1_dark.png';
+import hero2Dark from '../assets/hero2_dark.png';
 
 export default function Contact() {
   const [toastMessage, setToastMessage] = useState('');
@@ -101,10 +103,12 @@ export default function Contact() {
         <div className="contact-right">
           <div className="contact-split-face">
             <div className="contact-image-half contact-paint-half">
-              <img src={hero2} alt="Illustration Face Split" />
+              <img className="contact-img-light" src={hero2} alt="Illustration Face Split" />
+              <img className="contact-img-dark" src={hero2Dark} alt="" aria-hidden="true" />
             </div>
             <div className="contact-image-half contact-photo-half">
-              <img src={hero1} alt="Photograph Face Split" />
+              <img className="contact-img-light" src={hero1} alt="Photograph Face Split" />
+              <img className="contact-img-dark" src={hero1Dark} alt="" aria-hidden="true" />
             </div>
           </div>
         </div>
