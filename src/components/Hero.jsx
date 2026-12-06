@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import './Hero.css';
 import hero1     from '../assets/hero1.png';
 import hero2     from '../assets/hero2.png';
+import hero1Dark from '../assets/hero1_dark.png';
+import hero2Dark from '../assets/hero2_dark.png';
 import resumePdf from '../assets/adarsh_singh_cv.pdf';
 
 export default function Hero() {
@@ -52,10 +54,12 @@ export default function Hero() {
         <div className="hero-center-split" onMouseEnter={() => setHoverSide(null)}>
           <div className="split-image-container">
             <div className="split-image-wrapper designer-side-img">
-              <img src={hero2} alt="Adarsh Singh - Developer Side" />
+              <img className="hero-img-light" src={hero2} alt="Adarsh Singh - Developer Side" />
+              <img className="hero-img-dark" src={hero2Dark} alt="" aria-hidden="true" />
             </div>
             <div className="split-image-wrapper coder-side-img">
-              <img src={hero1} alt="Adarsh Singh - Coder Side" />
+              <img className="hero-img-light" src={hero1} alt="Adarsh Singh - Coder Side" />
+              <img className="hero-img-dark" src={hero1Dark} alt="" aria-hidden="true" />
             </div>
           </div>
 
