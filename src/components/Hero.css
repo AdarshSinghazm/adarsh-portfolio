@@ -552,26 +552,12 @@
   mask-image: radial-gradient(ellipse 52% 52% at 50% 46%, #000 55%, transparent 100%);
 }
 
-/* Dark mode: hero is completely dark, matching the dark photo's own background */
-[data-theme="dark"] .hero-container {
-  background-color: #020202;
+/* Dark photos: aligned to sit at the exact same spot/size as the light photos
+   (same wrappers, same clip-path hover transitions) */
+[data-theme="dark"] .designer-side-img img.hero-img-dark {
+  transform: translate(0.22%, -3.78%) scale(1.081);
 }
 
-[data-theme="dark"] .hero-container::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 140px;
-  background: linear-gradient(to bottom, transparent, var(--bg-color));
-  pointer-events: none;
-  z-index: 5;
-}
-
-[data-theme="dark"] .split-image-container,
-[data-theme="dark"] .split-image-wrapper {
-  background-color: transparent;
-  -webkit-mask-image: none;
-  mask-image: none;
+[data-theme="dark"] .coder-side-img img.hero-img-dark {
+  transform: translate(0.26%, -2.9%) scale(1.117);
 }

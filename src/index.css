@@ -18,15 +18,15 @@
   color-scheme: light;
 }
 
-/* Dark mode: soft charcoal gray, not pure black */
+/* Dark mode: full black */
 [data-theme="dark"] {
-  --bg-color: #2b2d31;
+  --bg-color: #020202;
   --text-color: #ECECEE;
-  --text-secondary: #A9ABB1;
-  --border-color: #41434a;
+  --text-secondary: #A3A5AB;
+  --border-color: #26272b;
   --border-dark: #ECECEE;
-  --card-bg: #35373c;
-  --navbar-bg: rgba(43, 45, 49, 0.85);
+  --card-bg: #0d0d0f;
+  --navbar-bg: rgba(2, 2, 2, 0.85);
   color-scheme: dark;
 }
 
