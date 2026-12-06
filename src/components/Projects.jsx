@@ -2,6 +2,8 @@ import React from 'react';
 import './Projects.css';
 import quickToolsMockup from '../assets/quicktools_mockup.jpg';
 import quickToolsMockup2 from '../assets/quicktools_mockup_2.jpg';
+import bloodLink1 from '../assets/bloodlink1.png';
+import bloodLink2 from '../assets/bloodlink2.png';
 
 const projectsData = [
   {
@@ -14,6 +16,17 @@ const projectsData = [
     liveUrl: "https://quicktoolsfree.vercel.app/",
     image: quickToolsMockup,
     image2: quickToolsMockup2
+  },
+  {
+    category: "FULL-STACK WEB APPLICATION",
+    title: "BloodLink",
+    subtitle: "Emergency blood-donor matching connecting hospitals and donors.",
+    description: "An emergency blood-donor matching platform on the MERN stack. A hospital raises an urgent request and BloodLink finds donors who can actually donate (compatible blood group, available, outside the 90-day cooldown), contacting them in widening waves, closest first, until the need is covered. Phone numbers stay private until the other side commits.",
+    tags: ["React", "Node.js", "Express", "MongoDB"],
+    githubUrl: "https://github.com/AdarshSinghazm/bloodlink.git",
+    liveUrl: "https://bloodlink-eta-blue.vercel.app/hospital",
+    image: bloodLink1,
+    image2: bloodLink2
   }
 ];
 
@@ -39,16 +52,16 @@ export default function Projects() {
               className="project-layers-container"
               title={`Visit ${project.title} live demo`}
             >
-              {/* Background Screenshot (Pomodoro Timer) */}
+              {/* Background Screenshot */}
               <div className="project-layer-bg">
                 <img 
                   src={project.image2} 
-                  alt={`${project.title} Pomodoro View`} 
+                  alt={`${project.title} Secondary View`} 
                   className="project-layer-img" 
                 />
               </div>
               
-              {/* Foreground Screenshot (Homepage) */}
+              {/* Foreground Screenshot */}
               <div className="project-layer-fg">
                 <img 
                   src={project.image} 
