@@ -43,7 +43,7 @@ export default function Projects() {
 
       <div className="projects-list">
         {projectsData.map((project, index) => (
-          <article key={index} className="project-item">
+          <article key={index} className={`project-item${index % 2 === 1 ? ' reverse' : ''}`}>
             
             {/* Left Column: Tilted Overlapping Screenshot Stack (Clickable to Live Link) */}
             <a

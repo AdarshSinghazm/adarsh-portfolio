@@ -242,6 +242,13 @@
 }
 
 /* Responsiveness viewports */
+/* Alternate layout: every second project puts the image on the right (desktop only) */
+@media (min-width: 961px) {
+  .project-item.reverse {
+    flex-direction: row-reverse;
+  }
+}
+
 @media (max-width: 960px) {
   .projects-section-header {
     text-align: center;
